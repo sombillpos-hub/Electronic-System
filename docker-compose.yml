@@ -1,0 +1,39 @@
+services:
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+      args:
+        VITE_APP_NAME: ${VITE_APP_NAME:-Hargeisa Electronics}
+        VITE_APP_ENV: ${VITE_APP_ENV:-production}
+        VITE_DEFAULT_CURRENCY: ${VITE_DEFAULT_CURRENCY:-USD}
+        VITE_SECONDARY_CURRENCY: ${VITE_SECONDARY_CURRENCY:-SLSH}
+        VITE_DEFAULT_TIMEZONE: ${VITE_DEFAULT_TIMEZONE:-Africa/Mogadishu}
+        VITE_SUPABASE_URL: ${VITE_SUPABASE_URL:-}
+        VITE_SUPABASE_PUBLISHABLE_KEY: ${VITE_SUPABASE_PUBLISHABLE_KEY:-}
+    container_name: hargeisa-electronics-erp
+    ports:
+      - "3000:8080"
+    restart: unless-stopped
+    networks:
+      - electronics-net
+
+  website:
+    build:
+      context: .
+      dockerfile: website/Dockerfile
+      args:
+        VITE_SITE_NAME: ${VITE_SITE_NAME:-Hargeisa Electronics}
+        VITE_WHATSAPP_NUMBER: ${VITE_WHATSAPP_NUMBER:-+252630000000}
+        VITE_SUPABASE_URL: ${VITE_SUPABASE_URL:-}
+        VITE_SUPABASE_PUBLISHABLE_KEY: ${VITE_SUPABASE_PUBLISHABLE_KEY:-}
+    container_name: hargeisa-electronics-website
+    ports:
+      - "3001:8080"
+    restart: unless-stopped
+    networks:
+      - electronics-net
+
+networks:
+  electronics-net:
+    driver: bridge
