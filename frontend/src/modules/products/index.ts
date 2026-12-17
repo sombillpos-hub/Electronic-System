@@ -1,0 +1,14 @@
+export { ProductsPage } from '@/modules/products/pages/ProductsPage';
+export { CreateProductPage } from '@/modules/products/pages/CreateProductPage';
+export { EditProductPage } from '@/modules/products/pages/EditProductPage';
+export { ProductDetailsPage } from '@/modules/products/pages/ProductDetailsPage';
+export { ProductTable } from '@/modules/products/components/ProductTable';
+export { ProductCard } from '@/modules/products/components/ProductCard';
+export { ProductForm } from '@/modules/products/components/ProductForm';
+export { ProductFilters } from '@/modules/products/components/ProductFilters';
+export { ProductDetails } from '@/modules/products/components/ProductDetails';
+export { useProducts, useProduct } from '@/modules/products/hooks/useProducts';
+export { useProductMutations } from '@/modules/products/hooks/useProductMutations';
+export { productService, productsQueryKeys } from '@/modules/products/services/productService';
+export { productSchema, type ProductFormValues } from '@/modules/products/schemas/product.schema';
+export type { Product, ProductFiltersState } from '@/modules/products/types/product.types';

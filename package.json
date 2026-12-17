@@ -1,0 +1,30 @@
+{
+  "name": "hargeisa-electronics-system",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Production-ready Retail & Wholesale Electronics Shop Management System & Public Storefront for Hargeisa, Somaliland",
+  "workspaces": [
+    "frontend",
+    "website"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace=frontend",
+    "dev:frontend": "npm run dev --workspace=frontend",
+    "dev:website": "npm run dev --workspace=website",
+    "build": "npm run build --workspace=frontend && npm run build --workspace=website",
+    "build:frontend": "npm run build --workspace=frontend",
+    "build:website": "npm run build --workspace=website",
+    "preview:frontend": "npm run preview --workspace=frontend",
+    "preview:website": "npm run preview --workspace=website",
+    "lint": "npm run lint --workspace=frontend && npm run lint --workspace=website",
+    "typecheck": "npm run typecheck --workspace=frontend && npm run typecheck --workspace=website",
+    "test": "npm run test --workspace=frontend",
+    "db:migrate": "supabase db push --workdir backend",
+    "db:reset": "supabase db reset --workdir backend",
+    "db:types": "supabase gen types typescript --local --workdir backend > frontend/src/types/database.generated.ts"
+  },
+  "engines": {
+    "node": ">=20.0.0",
+    "npm": ">=10.0.0"
+  }
+}

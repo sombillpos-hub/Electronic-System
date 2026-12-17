@@ -1,0 +1,2 @@
+-- Optional local development demo seed template.
+-- Intentionally left empty during initial architecture setup — do not insert fake data in production.
