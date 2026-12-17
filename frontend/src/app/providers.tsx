@@ -6,6 +6,7 @@ import { supabase, isSupabaseConfigured } from '@/services/supabase/client';
 import { fetchUserProfile } from '@/services/supabase/auth';
 import { useAuthStore } from '@/stores/authStore';
 import { useThemeStore } from '@/stores/themeStore';
+import { ErrorBoundary } from '@/components/security/ErrorBoundary';
 
 export function AppProviders({ children }: { children: ReactNode }) {
   const { setSession, setProfile, setLoading, setInitialized, reset } = useAuthStore();
@@ -65,9 +66,11 @@ export function AppProviders({ children }: { children: ReactNode }) {
   }, [setSession, setProfile, setLoading, setInitialized, reset]);
 
   return (
-    <QueryClientProvider client={queryClient}>
-      {children}
-      <Toaster position="top-right" richColors closeButton />
-    </QueryClientProvider>
+    <ErrorBoundary>
+      <QueryClientProvider client={queryClient}>
+        {children}
+        <Toaster position="top-right" richColors closeButton />
+      </QueryClientProvider>
+    </ErrorBoundary>
   );
 }
