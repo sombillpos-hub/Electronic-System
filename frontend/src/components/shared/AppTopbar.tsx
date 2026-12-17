@@ -1,4 +1,4 @@
-import { LogOut, Menu, ShieldCheck } from 'lucide-react';
+import { Languages, LogOut, Menu, ShieldCheck } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -7,6 +7,7 @@ import { useAuthStore } from '@/stores/authStore';
 import { supabase, isSupabaseConfigured } from '@/services/supabase/client';
 import { USER_ROLE_LABELS, type UserRole } from '@/types/roles';
 import { ThemeToggle } from '@/components/shared/ThemeToggle';
+import { translate } from '@/i18n';
 
 interface AppTopbarProps {
   dashboardTitle: string;
@@ -16,6 +17,8 @@ interface AppTopbarProps {
 export function AppTopbar({ dashboardTitle, role }: AppTopbarProps) {
   const navigate = useNavigate();
   const setMobileMenuOpen = useUiStore((s) => s.setMobileMenuOpen);
+  const locale = useUiStore((s) => s.locale);
+  const toggleLocale = useUiStore((s) => s.toggleLocale);
   const { profile, reset } = useAuthStore();
 
   async function handleSignOut() {
@@ -47,6 +50,16 @@ export function AppTopbar({ dashboardTitle, role }: AppTopbarProps) {
       </div>
 
       <div className="flex items-center gap-2 sm:gap-3">
+        <Button
+          variant="ghost"
+          size="sm"
+          onClick={toggleLocale}
+          aria-label="Toggle language"
+          className="gap-1.5 text-xs font-semibold uppercase"
+        >
+          <Languages className="h-4 w-4" />
+          {locale}
+        </Button>
         <ThemeToggle />
         <Badge variant="outline" className="hidden sm:inline-flex items-center gap-1.5">
           <ShieldCheck className="h-3.5 w-3.5 text-primary" />
@@ -60,7 +73,7 @@ export function AppTopbar({ dashboardTitle, role }: AppTopbarProps) {
         )}
         <Button variant="outline" size="sm" onClick={handleSignOut}>
           <LogOut className="h-4 w-4" />
-          <span className="hidden sm:inline">Sign Out</span>
+          <span className="hidden sm:inline">{translate(locale, 'app.signOut')}</span>
         </Button>
       </div>
     </header>
