@@ -8,6 +8,8 @@ import {
   RotateCcw,
   ScanBarcode,
   Bell,
+  Wrench,
+  RefreshCw,
 } from 'lucide-react';
 import type { NavSection } from '@/types/navigation';
 
@@ -27,6 +29,8 @@ export const cashierNavigation: NavSection[] = [
     items: [
       { title: 'Customers', path: '/cashier/customers', icon: Users },
       { title: 'Serial / IMEI Lookup', path: '/cashier/serial-lookup', icon: ScanBarcode },
+      { title: 'Repair Intake', path: '/cashier/repairs', icon: Wrench },
+      { title: 'Trade-In Intake', path: '/cashier/trade-ins', icon: RefreshCw },
       { title: 'Returns & Refunds', path: '/cashier/returns', icon: RotateCcw },
       { title: 'Notifications', path: '/cashier/notifications', icon: Bell },
     ],

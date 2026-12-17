@@ -9,6 +9,10 @@ export const productSchema = z.object({
   categoryId: z.string().uuid('Select a category'),
   subcategoryId: z.string().uuid().optional().nullable(),
   description: z.string().optional().nullable(),
+  condition: z
+    .enum(['brand_new', 'open_box', 'refurbished', 'used_grade_a', 'used_grade_b'])
+    .default('brand_new'),
+  specs: z.record(z.union([z.string(), z.number(), z.boolean()])).default({}),
   images: z.array(z.string().url()).default([]),
   purchasePrice: z.number().nonnegative(),
   retailPrice: z.number().nonnegative(),

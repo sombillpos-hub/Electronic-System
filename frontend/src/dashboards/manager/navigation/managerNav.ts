@@ -25,6 +25,10 @@ import {
   Bell,
   Settings,
   ScrollText,
+  Wrench,
+  RefreshCw,
+  Boxes,
+  CalendarClock,
 } from 'lucide-react';
 import type { NavSection } from '@/types/navigation';
 
@@ -41,6 +45,7 @@ export const managerNavigation: NavSection[] = [
     label: 'Catalog & Inventory',
     items: [
       { title: 'Products', path: '/manager/products', icon: Package },
+      { title: 'Bundles & Kits', path: '/manager/bundles', icon: Boxes },
       { title: 'Categories', path: '/manager/categories', icon: FolderTree },
       { title: 'Brands', path: '/manager/brands', icon: Tags },
       { title: 'Inventory', path: '/manager/inventory', icon: Warehouse },
@@ -61,6 +66,8 @@ export const managerNavigation: NavSection[] = [
       { title: 'Customers', path: '/manager/customers', icon: Users },
       { title: 'Returns & Refunds', path: '/manager/returns', icon: RotateCcw },
       { title: 'Warranty', path: '/manager/warranty', icon: ShieldCheck },
+      { title: 'Repairs Workshop', path: '/manager/repairs', icon: Wrench },
+      { title: 'Trade-Ins', path: '/manager/trade-ins', icon: RefreshCw },
     ],
   },
   {
@@ -68,6 +75,7 @@ export const managerNavigation: NavSection[] = [
     items: [
       { title: 'Invoices & Receipts', path: '/manager/invoices', icon: FileText },
       { title: 'Payments', path: '/manager/payments', icon: CreditCard },
+      { title: 'Installments', path: '/manager/installments', icon: CalendarClock },
       { title: 'Debts & Credit', path: '/manager/debts', icon: Scale },
       { title: 'Expenses', path: '/manager/expenses', icon: Receipt },
       { title: 'Finance', path: '/manager/finance', icon: Wallet },

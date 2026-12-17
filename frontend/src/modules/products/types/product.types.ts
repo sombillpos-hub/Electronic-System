@@ -1,5 +1,12 @@
 import type { ProductStatus } from '@/types/common';
 
+export type ProductCondition =
+  | 'brand_new'
+  | 'open_box'
+  | 'refurbished'
+  | 'used_grade_a'
+  | 'used_grade_b';
+
 export interface Product {
   id: string;
   name: string;
@@ -10,6 +17,8 @@ export interface Product {
   categoryId: string;
   subcategoryId: string | null;
   description: string | null;
+  condition: ProductCondition;
+  specs: Record<string, string | number | boolean>;
   images: string[];
   purchasePrice: number;
   retailPrice: number;
